@@ -1,0 +1,128 @@
+{
+  "name": "Testing WF - CampusX",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Client Information",
+        "formDescription": "We will back to you soon",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Email-ID",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Age",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Feedback",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Positive"
+                  },
+                  {
+                    "option": "Nuetral"
+                  },
+                  {
+                    "option": "Negative"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -144,
+        -64
+      ],
+      "id": "ce075a6b-cdff-4a56-b984-65b204714165",
+      "name": "On form submission",
+      "webhookId": "19a73aaa-8f9e-4613-b013-1bd6e4a24223"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        -64
+      ],
+      "id": "730aeaf9-0de0-46e3-80ae-3a0a83104589",
+      "name": "Append row in sheet"
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Email-ID": "kh.talha.humayun@gmail.com",
+          "Name": "Khawaja Talha Humayun",
+          "Age": 36,
+          "Feedback": "Positive",
+          "submittedAt": "2026-04-06T12:56:05.894+05:00",
+          "formMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8bcd4d32-4d6c-44c9-a0c7-304d4f059ab4",
+  "meta": {
+    "instanceId": "e215f34dafd463941da2254340542ce78540b09ffe78c11c8e9bcca3bbf402ea"
+  },
+  "id": "NkoeMl1iBE7vDvUw",
+  "tags": [
+    {
+      "updatedAt": "2026-04-09T08:05:27.961Z",
+      "createdAt": "2026-04-09T08:05:27.961Z",
+      "id": "BQvZI5OIn1RaC6yC",
+      "name": "Google Sheets"
+    }
+  ]
+}
