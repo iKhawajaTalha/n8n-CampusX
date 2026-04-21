@@ -1,5 +1,5 @@
 {
-  "name": "Testing WF - CampusX",
+  "name": "Workflow - CampusX",
   "nodes": [
     {
       "parameters": {
@@ -46,8 +46,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.5,
       "position": [
-        -144,
-        -64
+        -848,
+        -48
       ],
       "id": "ce075a6b-cdff-4a56-b984-65b204714165",
       "name": "On form submission",
@@ -58,44 +58,238 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
+          "value": "1swAYEtyUMQttNpgVVOywVeKe4J-njZxoG-cm8dcHQ04",
           "mode": "list",
-          "value": ""
+          "cachedResultName": "n8n-CampusX",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1swAYEtyUMQttNpgVVOywVeKe4J-njZxoG-cm8dcHQ04/edit?usp=drivesdk"
         },
         "sheetName": {
           "__rl": true,
+          "value": "gid=0",
           "mode": "list",
-          "value": ""
-        }
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1swAYEtyUMQttNpgVVOywVeKe4J-njZxoG-cm8dcHQ04/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email ID": "={{ $json['Email-ID'] }}",
+            "Name": "={{ $json.Name }}",
+            "Age": "={{ $json.Age }}",
+            "Feedback": "={{ $json.Feedback }}",
+            "Give Discount": "={{ $json.Give_Discount }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email ID",
+              "displayName": "Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Feedback",
+              "displayName": "Feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Give Discount",
+              "displayName": "Give Discount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
       },
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        112,
-        -64
+        -176,
+        -48
       ],
       "id": "730aeaf9-0de0-46e3-80ae-3a0a83104589",
-      "name": "Append row in sheet"
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XGrhUl69SjOklGZH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e3de3241-d488-4220-a60a-e83218bffe70",
+              "leftValue": "={{ $json.Feedback }}",
+              "rightValue": "Positive",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -624,
+        -48
+      ],
+      "id": "b1fa1b6b-d7e5-400f-8be5-37ed19e97243",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "85b73690-64ba-4bfc-a226-331e48783fb7",
+              "name": "Give_Discount",
+              "value": "Yes",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        -144
+      ],
+      "id": "c10ecf17-8117-4e60-b8df-790c0b1c90aa",
+      "name": "Discount_Yes"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "85b73690-64ba-4bfc-a226-331e48783fb7",
+              "name": "Give_Discount",
+              "value": "No",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -400,
+        48
+      ],
+      "id": "d81e4f62-1e83-4ffc-81ae-f5cd35aecd70",
+      "name": "Discount_No"
     }
   ],
   "pinData": {
     "On form submission": [
       {
         "json": {
-          "Email-ID": "kh.talha.humayun@gmail.com",
-          "Name": "Khawaja Talha Humayun",
-          "Age": 36,
+          "Email-ID": "ikhawajatalha@outlook.com",
+          "Name": "Khawaja",
+          "Age": 35,
           "Feedback": "Positive",
-          "submittedAt": "2026-04-06T12:56:05.894+05:00",
+          "submittedAt": "2026-04-20T18:35:45.442+05:00",
           "formMode": "test"
-        },
-        "pairedItem": {
-          "item": 0
         }
       }
     ]
   },
   "connections": {
     "On form submission": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Discount_Yes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Discount_No",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discount_Yes": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discount_No": {
       "main": [
         [
           {
@@ -112,8 +306,9 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "8bcd4d32-4d6c-44c9-a0c7-304d4f059ab4",
+  "versionId": "f94c0633-9f4f-4ec3-af6f-7884990e3b16",
   "meta": {
+    "templateCredsSetupCompleted": true,
     "instanceId": "e215f34dafd463941da2254340542ce78540b09ffe78c11c8e9bcca3bbf402ea"
   },
   "id": "NkoeMl1iBE7vDvUw",
